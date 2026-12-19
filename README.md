@@ -1,4 +1,4 @@
-![Version](https://img.shields.io/badge/version-3.1.1-brightgreen)
+![Version](https://img.shields.io/badge/version-3.2.0-brightgreen)
 ![GitHub last commit](https://img.shields.io/github/last-commit/karelplanken/kde?color=blue)
 ![GitHub repo size](https://img.shields.io/github/repo-size/karelplanken/kde?color=orange)
 ![GitHub issues](https://img.shields.io/github/issues/karelplanken/kde?color=yellow)
@@ -50,6 +50,7 @@ This is the directory structure sorting the files of this repo:
 │   ├── machine-settings.jsonc
 │   ├── ruff.toml
 │   ├── user-settings.jsonc
+│   ├── wsl-vscode-code-wait.md
 │   └── wsl2-shell-initialization.md
 ├── git
 │   ├── git-config-ubuntu.md
@@ -127,6 +128,7 @@ In the files below you'll find some additional info on certain topics and potent
 - <a href="./additional-info/interactive-matplotlib-plots-ubuntu-wsl.md">Viewing Matplotlib Plots Interactively WSL 2 Ubuntu</a>
 - <a href="./additional-info/wsl2-shell-initialization.md">WSL 2 Ubuntu Shell Initialization</a>
 - <a href="./additional-info/profile-vs-bashrc-wsl2.md">.profile vs .bashrc on WSL2</a>
+- <a href="./additional-info/wsl-vscode-code-wait.md">code --wait on WSL and nano in the VS Code Terminal</a>
 - <a href="./windows-terminal/windows-terminal-tab-title-and-font.md">Windows Terminal: Tab Title and Font for Oh My Posh</a>
 
 ## Project Info

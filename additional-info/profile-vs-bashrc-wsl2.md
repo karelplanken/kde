@@ -108,7 +108,7 @@ Use this when PATH blocks already exist in `.profile` (e.g. the default `$HOME/b
 - Place the cursor on the blank line right above the first block to move.
 - Press <kbd>Ctrl</kbd>+<kbd>^</kbd> (Ctrl+6, shown as `^^ Mark` in nano) to start selecting, or <kbd>Alt</kbd>+<kbd>A</kbd> if `Ctrl+^` doesn't work in your terminal.
 - Use the down arrow to extend the selection down to the blank line right after the last block to move.
-- Press <kbd>Ctrl</kbd>+<kbd>K</kbd> to cut the selected text.
+- Press <kbd>Ctrl</kbd>+<kbd>K</kbd> to cut the selected text. In the VS Code integrated terminal, `Ctrl+K` starts a VS Code chord instead; use <kbd>F9</kbd> or see <a href="./wsl-vscode-code-wait.md#nano-in-the-vs-code-integrated-terminal">nano in the VS Code integrated terminal</a>.
 - Move the cursor up to the blank line just above `# if running bash`.
 - Press <kbd>Ctrl</kbd>+<kbd>U</kbd> to paste the cut text there.
 

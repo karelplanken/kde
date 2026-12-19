@@ -1,5 +1,23 @@
 # Changelog
 
+## [3.2.0] - 2026-12-19
+
+### Added
+
+- Added a document on `code --wait` returning immediately on WSL for files outside the workspace, and on nano's `Ctrl+K` in the VS Code integrated terminal:
+
+    - additional-info/wsl-vscode-code-wait.md
+
+- Added `"terminal.integrated.allowChords": false` to additional-info/user-settings.jsonc.
+
+### Changed
+
+- Added a remark on VS Code absorbing features that previously required extensions to tools-windows/vs-code-install-windows.md.
+- Updated git/git-config-ubuntu.md to set nano as `core.editor` instead of `code --wait`.
+- Updated additional-info/profile-vs-bashrc-wsl2.md with a note on `Ctrl+K` in the VS Code integrated terminal.
+- Updated README tree and Additional Info list with the new document.
+- Bumped project version from 3.1.1 to 3.2.0 in README and changelog.
+
 ## [3.1.1] - 2026-12-19
 
 ### Added
