@@ -100,6 +100,12 @@ Hint: Configuring Git in Linux involves editing configuration files. I use nano 
 nano file_to_edit
 ```
 
+Avoid `code --wait` as `core.editor` in WSL: for files outside the open VS Code workspace it returns immediately, so Git (or `gh`) reads back the unchanged text. Use nano as the editor instead (see <a href="../additional-info/wsl-vscode-code-wait.md">code --wait on WSL</a>):
+
+```bash
+git config --global core.editor nano
+```
+
 Using the SSH keys saved in Windows (OneDrive) inside WSL Ubuntu:
 
 1. To enable metadata support for proper Linux-style permissions on mounted drives, in `/etc/wsl.conf` add:

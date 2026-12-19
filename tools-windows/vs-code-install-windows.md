@@ -97,6 +97,8 @@ This is why you might install a Python extension in WSL (where your Python inter
 
 ### VS Code Extensions to Install
 
+The broader trend in VS Code is that Microsoft has been and is steadily absorbing features that previously required extensions. The integrated browser, localhost integration, auto-refreshing HTML previews, built-in GitHub tooling, AI features, etc., have reduced the number of "must-have" extensions significantly.
+
 To enhance productivity and streamline development across both Windows and WSL environments, I installed the following extensions in VS Code:
 
 1. Windows (Local)  
