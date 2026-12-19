@@ -10,7 +10,7 @@ Launch Windows Terminal (`WT`) and set it as default terminal:
 
 `WT`→`Settings`→`Startup`→`Default terminal application`→`Windows Terminal`
 
-Set the installed (Hack) Nerd font as default:
+Set the installed (Hack) Nerd font as default. Use the **Mono** variant (e.g. Hack Nerd Font Mono), otherwise Oh My Posh icons can overlap text (see <a href="./windows-terminal-tab-title-and-font.md">Tab title and font for Oh My Posh</a>):
 
 `WT`→`Settings`→`Profiles`→`Defaults`→`Appearance`
 

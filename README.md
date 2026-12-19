@@ -1,4 +1,4 @@
-![Version](https://img.shields.io/badge/version-3.1.0-brightgreen)
+![Version](https://img.shields.io/badge/version-3.1.1-brightgreen)
 ![GitHub last commit](https://img.shields.io/github/last-commit/karelplanken/kde?color=blue)
 ![GitHub repo size](https://img.shields.io/github/repo-size/karelplanken/kde?color=orange)
 ![GitHub issues](https://img.shields.io/github/issues/karelplanken/kde?color=yellow)
@@ -72,7 +72,8 @@ This is the directory structure sorting the files of this repo:
 └── windows-terminal
     ├── color-scheme-windows-terminal.json
     ├── windows-terminal-check-install.md
-    └── windows-terminal-config.md
+    ├── windows-terminal-config.md
+    └── windows-terminal-tab-title-and-font.md
 ```
 
 In principle, all files are accessible from the list below and from each file there's a link back to the list.
@@ -126,6 +127,7 @@ In the files below you'll find some additional info on certain topics and potent
 - <a href="./additional-info/interactive-matplotlib-plots-ubuntu-wsl.md">Viewing Matplotlib Plots Interactively WSL 2 Ubuntu</a>
 - <a href="./additional-info/wsl2-shell-initialization.md">WSL 2 Ubuntu Shell Initialization</a>
 - <a href="./additional-info/profile-vs-bashrc-wsl2.md">.profile vs .bashrc on WSL2</a>
+- <a href="./windows-terminal/windows-terminal-tab-title-and-font.md">Windows Terminal: Tab Title and Font for Oh My Posh</a>
 
 ## Project Info
 
