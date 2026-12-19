@@ -1,5 +1,23 @@
 # Changelog
 
+## [3.1.1] - 2026-12-19
+
+### Added
+
+- Added a troubleshooting document for the Oh My Posh prompt in Windows Terminal (Nerd Font Mono variant, tab title in the Ubuntu profile):
+
+    - windows-terminal/windows-terminal-tab-title-and-font.md
+
+### Changed
+
+- Updated windows-terminal/windows-terminal-config.md to recommend the Nerd Font Mono variant and link to the new document.
+- Updated README tree and Additional Info list with the new document.
+- Bumped project version from 3.1.0 to 3.1.1 in README and changelog.
+
+### Removed
+
+- Removed .gitignore; local ignore rules now live in .git/info/exclude.
+
 ## [3.1.0] - 2026-07-11
 
 ### Changed
