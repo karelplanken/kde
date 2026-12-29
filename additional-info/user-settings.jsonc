@@ -1,10 +1,12 @@
 {
     // General
     "security.workspace.trust.untrustedFiles": "newWindow",
-    "extensions.autoUpdate": "onlyEnabledExtensions",
+    "extensions.autoUpdate": "on",
     "files.autoSave": "afterDelay",
-    "files.dialog.defaultPath": "\\path\\to\\directory",
+    "files.dialog.defaultPath": "C:\\path\\to\\directory",
+    "files.trimTrailingWhitespace": true,
     // Workbench
+    "workbench.browser.openLocalhostLinks": false,
     "workbench.colorTheme": "Dark Modern",
     "workbench.editor.enablePreview": false,
     "workbench.editor.tabSizing": "shrink",
@@ -17,14 +19,13 @@
     "editor.formatOnPaste": true,
     "editor.formatOnSave": true,
     "editor.formatOnSaveMode": "file",
-    // Docstring format
-    "autoDocstring.docstringFormat": "google-notypes",
+    "rewrap.wrappingColumn": 89, // Rewrap extension
     // Debug
     "debug.toolBarLocation": "docked",
     // Terminal
     "terminal.integrated.allowChords": false, // let Ctrl+K reach nano
     "terminal.integrated.cursorStyle": "line",
-    "terminal.integrated.fontFamily": "Hack Nerd Font",
+    "terminal.integrated.fontFamily": "Hack Nerd Font Mono",
     "terminal.integrated.fontSize": 16,
     "terminal.integrated.shellIntegration.enabled": false,
     "terminal.integrated.suggest.enabled": false,
@@ -45,11 +46,14 @@
     "github.copilot.nextEditSuggestions.enabled": true,
     // AI chat
     "chat.mcp.gallery.enabled": true,
-    "chat.viewSessions.enabled": false,
+    "chat.viewSessions.enabled": true,
+    "chat.viewSessions.orientation": "stacked",
     "chat.fontSize": 16,
     "chat.editor.fontSize": 16,
     "claudeCode.preferredLocation": "panel",
     "security.allowedUNCHosts": [
         "wsl.localhost"
-    ]
+    ],
+    // Live Server
+    "liveServer.settings.donotShowInfoMsg": true
 }
