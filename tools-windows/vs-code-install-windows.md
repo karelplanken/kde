@@ -143,39 +143,16 @@ To enhance productivity and streamline development across both Windows and WSL e
     - autoDocstring  
     Automatically generates Python docstrings based on function signatures.
 
-### Modern Python Setup with Ruff
-
-Ruff has evolved into more than just a linter. With the introduction of its language server, it now supports:
-
-- Linting
-- Formatting
-- Import sorting
-- Quick fixes
-
-This allows for a leaner setup by replacing traditional tools like `autopep8`, `isort`, `flake8`, and `pylint`.
-
-However, Ruff does not replace the Python extension or Pylance for:
-
-- Debugging
-- IntelliSense
-- Type checking
-- Jupyter support
-
 ## Current (Python) Configuration
 
-The (Python) setup in this environment is maintained in dedicated configuration files, instead of an inline sample `settings.json` in this document.
+The editor settings are maintained in dedicated configuration files:
 
 - Local VS Code user settings (Windows side): <a href="../additional-info/user-settings.jsonc">user-settings.jsonc</a>
 - Remote VS Code machine settings (WSL side): <a href="../additional-info/machine-settings.jsonc">machine-settings.jsonc</a>
-- Ruff configuration: <a href="../additional-info/ruff.toml">ruff.toml</a>
 
-This reflects the current setup best:
+If you adopt these files, update the placeholder paths to match your system.
 
-- VS Code local and remote settings are separated by context (Windows UI vs WSL machine).
-- Ruff behavior is centrally controlled through `ruff.toml` and referenced from remote settings.
-- Python formatting, linting, and code actions are aligned with the Ruff + Pylance workflow described above.
-
-If you adopt this setup, update any placeholder paths in the referenced files (for example, the Ruff config path in remote settings) to match your system.
+Linting and formatting rules are configured per project rather than in VS Code. I generate new Python projects from [python-project-templates](https://github.com/karelplanken/python-project-templates), which set up Ruff, mypy, pytest, and Git hooks. The Ruff extension picks up the configuration from the project's `pyproject.toml`, so the editor, the command line, and the Git hooks all apply the same rules.
 
 ### Python REPL and Oh My Posh in VS Code Terminal
 

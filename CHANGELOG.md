@@ -1,5 +1,36 @@
 # Changelog
 
+## [4.0.0] - 2026-12-29
+
+### Added
+
+- Added a guide on sharing USB devices with WSL using usbipd-win:
+
+    - tools-windows/usbipd-install-windows.md
+
+- Added a guide and script for opening links from WSL in the default Windows browser:
+
+    - tools-ubuntu/winbrowser-ubuntu.md
+
+- Added a section on starting Python projects from python-project-templates to tools-ubuntu/uv-install-ubuntu.md, and a Related Projects section to README.
+
+### Changed
+
+- BREAKING: Windows and WSL now each use their own passphrase-protected SSH key instead of sharing one key through OneDrive. If you followed the earlier setup, create new keys with the updated guides, remove the old key from GitHub, and delete it from OneDrive:
+
+    - git/git-install-config-windows.md
+    - git/git-config-ubuntu.md
+
+- Added `ssh-agent` (Windows) and `keychain` (Ubuntu) instructions so the passphrase is only entered once.
+- Updated additional-info/user-settings.jsonc and additional-info/machine-settings.jsonc to the settings currently in use.
+- Updated tools-windows/vs-code-install-windows.md to refer to python-project-templates for Python tooling.
+- Added `UV_NO_MODIFY_PATH` and `BROWSER` to the example in additional-info/profile-vs-bashrc-wsl2.md.
+- Bumped project version from 3.2.0 to 4.0.0 in README and changelog.
+
+### Removed
+
+- BREAKING: Removed additional-info/ruff.toml; Ruff is now configured per project through python-project-templates.
+
 ## [3.2.0] - 2026-12-19
 
 ### Added

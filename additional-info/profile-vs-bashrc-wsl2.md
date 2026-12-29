@@ -35,7 +35,7 @@ Use this exact order in `.profile`:
 1. umask comment (unchanged)
 2. Guarded PATH block for `$HOME/bin`
 3. Guarded PATH block for `$HOME/.local/bin`
-4. Plain env/PATH exports (`UV_NO_MODIFY_PATH`)
+4. Plain env/PATH exports (`UV_NO_MODIFY_PATH`, `BROWSER`)
 5. LAST: the `if running bash ... source ~/.bashrc` block
 
 `.bashrc` keeps interactive-only setup: prompt initialization, uv/uvx completion evals, nvm loading, aliases.
@@ -62,6 +62,12 @@ fi
 if [ -d "$HOME/.local/bin" ] && [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
     PATH="$HOME/.local/bin:$PATH"
 fi
+
+# Prevent uv from modifying shell profiles during updates
+export UV_NO_MODIFY_PATH=1
+
+# Open links in the default Windows browser instead of gio (WSL2 has no desktop portal)
+export BROWSER=winbrowser
 
 # if running bash
 if [ -n "$BASH_VERSION" ]; then

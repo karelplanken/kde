@@ -4,7 +4,7 @@
 
 ## General Notes and Considerations
 
-Since these instructions concern installing and configuring Git as part of my development environment, I assume that the same SSH-key pairs used on the Windows side will also be used in WSL 2 Ubuntu. For this, the SSH key pair is saved in a OneDrive directory, which is located on the Windows side. If you created a password-protected SSH key pair, see the note at the end of this document.
+These instructions configure Git in WSL 2 Ubuntu as part of my development environment. WSL gets its own passphrase-protected SSH key pair, separate from the one on the Windows side. The private key stays on the Linux file system, where standard file permissions apply, and either key can be revoked on GitHub without affecting the other environment.
 
 You might also want to look at [Get started using Git on Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-git).
 
@@ -106,38 +106,33 @@ Avoid `code --wait` as `core.editor` in WSL: for files outside the open VS Code 
 git config --global core.editor nano
 ```
 
-Using the SSH keys saved in Windows (OneDrive) inside WSL Ubuntu:
+Create a key pair for WSL Ubuntu and register it with GitHub:
 
-1. To enable metadata support for proper Linux-style permissions on mounted drives, in `/etc/wsl.conf` add:
-
-    ```text
-    [automount]
-    enabled  = true
-    root     = /mnt/
-    options  = "metadata,umask=22,fmask=11"
-    ```
-
-    Reboot your machine.
-
-2. Then change the mode of the private key (identity file) since SSH on Linux is not that permissive compared to Windows. Do `chmod 600` on the private key since SSH requires private keys to have restricted permissions:
-
-    ```bash
-    sudo chmod 600 /mnt/c/Users/<username>/OneDrive/Documents/ssh-keys/github
-    ```
-
-    Make sure to use the correct path to your identity file. Note that the &lt;username&gt; in the path refers to your Windows username.
-
-3. Check that the dir `~/.ssh/` exists. If it doesn't, create it:
+1. Create `~/.ssh` if it doesn't exist and make sure only you can access it:
 
     ```bash
     mkdir -p ~/.ssh
     chmod 700 ~/.ssh
     ```
 
+2. Generate the SSH key pair and enter a strong passphrase when prompted:
+
+    ```bash
+    ssh-keygen -t ed25519 -C "wsl-ubuntu" -f ~/.ssh/github
+    ```
+
+    The passphrase encrypts the private key on disk, so a copied key file is useless without it. See [Enter the Passphrase Once with keychain](#enter-the-passphrase-once-with-keychain) to avoid typing it for every Git command.
+
+3. Print the public key and add it to your GitHub account under `Settings`→`SSH and GPG keys`, with a descriptive title like "WSL Ubuntu":
+
+    ```bash
+    cat ~/.ssh/github.pub
+    ```
+
 4. Open the SSH configuration file:
 
     ```bash
-    sudo nano ~/.ssh/config
+    nano ~/.ssh/config
     ```
 
     Add the following to `~/.ssh/config`:
@@ -145,10 +140,11 @@ Using the SSH keys saved in Windows (OneDrive) inside WSL Ubuntu:
     ```text
     Host github
         HostName github.com
-        IdentityFile /mnt/c/Users/<username>/OneDrive/Documents/ssh-keys/github
+        IdentityFile ~/.ssh/github
+        IdentitiesOnly yes
     ```
 
-    Again, make sure to use the correct path to where your identity file lives. Here, `github` is a custom alias. You can name it anything, but be consistent when using it in git clone commands.
+    Here, `github` is a custom alias. You can name it anything, but be consistent when using it in git clone commands.
 
 5. Test the SSH connection (GitHub identity) to GitHub:
 
@@ -168,27 +164,32 @@ Using the SSH keys saved in Windows (OneDrive) inside WSL Ubuntu:
     git config --list
     ```
 
-## Optional: Using ssh-agent for Passphrase-Protected Keys
+## Enter the Passphrase Once with keychain
 
-If you created your SSH key pair with a passphrase, you can use ssh-agent to avoid entering it repeatedly. In a Bash terminal run:
+[keychain](https://www.funtoo.org/Funtoo:Keychain) starts `ssh-agent` and shares it between all your shells. You enter the passphrase in the first terminal after WSL starts, and not again until WSL shuts down.
 
-```bash
-eval "$(ssh-agent -s)"
-```
+1. Install keychain:
 
-This starts the SSH agent and sets environment variables so your shell can communicate with it. Then, add the private key to the SSH agent:
+    ```bash
+    sudo apt install keychain
+    ```
 
-```bash
-ssh-add /mnt/c/Users/<username>/OneDrive/Documents/ssh-keys/github
-```
+2. Load the key from `.bashrc`:
 
-Verify the SSH key is loaded:
+    ```bash
+    if ! grep -q 'keychain --eval' ~/.bashrc; then
+        echo -e "\n# Load the GitHub SSH key into a shared ssh-agent" >> ~/.bashrc
+        echo 'eval "$(keychain --eval --quiet github)"' >> ~/.bashrc
+    fi
+    ```
 
-```bash
-ssh-add -l
-```
+    `github` is the filename of the private key in `~/.ssh`.
 
-This adds your key to the agent for the current session. You won't be prompted for the passphrase again until the session ends.
+3. Open a new terminal, enter the passphrase, and verify that the key is loaded:
+
+    ```bash
+    ssh-add -l
+    ```
 
 That's it! Git is now configured and ready to use in your WSL 2 Ubuntu environment.
 

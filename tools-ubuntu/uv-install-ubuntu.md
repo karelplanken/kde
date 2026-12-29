@@ -93,4 +93,21 @@ When uv is installed via the standalone installer, it can update itself on-deman
 uv self update
 ```
 
+## Start a New Python Project
+
+I generate new Python projects with [Copier](https://copier.readthedocs.io/) from my own [python-project-templates](https://github.com/karelplanken/python-project-templates). They come with Ruff, mypy, pytest, spell checking, secret scanning, and Git hooks already configured. Install Copier and the command runner `just` as uv tools:
+
+```bash
+uv tool install copier
+uv tool install rust-just
+```
+
+Then generate a project and answer the prompts:
+
+```bash
+copier copy --trust gh:karelplanken/python-project-templates ./my-new-project
+```
+
+`--trust` allows the template to use Copier features that can run code, so only use it with templates you trust. See the repo's README for the available project types and next steps.
+
 <a href="../README.md">Back to README</a>

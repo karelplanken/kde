@@ -4,7 +4,7 @@
 
 ## General Notes and Considerations
 
-I prefer to work with Git using SSH Key-Pair for authentication, so you'll find how to set that up here. Since these instructions concern configuring Git on Windows I assume you're on Windows using PowerShell. Furthermore I assume that you also want to use the same SSH-key pairs from within WSL 2 as you do in Windows. For this you'll save the SSH key pair in a OneDrive directory, which obviously is on the Windows side.
+I prefer to work with Git using SSH Key-Pair for authentication, so you'll find how to set that up here. Since these instructions concern configuring Git on Windows I assume you're on Windows using PowerShell. Windows and WSL 2 each get their own passphrase-protected key pair, so a private key never leaves the environment it was created in. The key for WSL is set up in <a href="./git-config-ubuntu.md">Git on WSL Ubuntu</a>.
 
 Note: Git is a distributed version control system. It allows you to track changes in your code, collaborate with others, and manage different versions of your project, all on your local machine or across multiple systems.
 
@@ -103,63 +103,75 @@ Verify it with the command given above.
     ```
 
 3. Generate the SSH key pair:
-	
-	```shell
-	ssh-keygen -t ed25519 -C "description" -f "\path\filename"
-	```
 
-	in which:
-	 
-	- `-t`: Specifies the type of key to create.
-	- `-C`: Comment used to identify the SSH key.
-	- `-f`: Filename to save the SSH key to.
-	
-	Now choose for path something like: `$HOME\OneDrive\Documents\ssh-keys\github` with `$HOME` the environment variable pointing to something like `C:\Users\<username>`. PowerShell has built in support for `~`, which works as a shortcut to the home directory. However, combining this with non native commands you'll want to use `$HOME`.
-	
-    Choose either personal or enterprise OneDrive. If no path is given and only a filename is provided then both files end up in the current working directory. You'll be prompted for a passphrase when running the above command. Just press enter for no password.
+    ```powershell
+    ssh-keygen -t ed25519 -C "windows-dev-machine" -f "$HOME\.ssh\github"
+    ```
+
+    in which:
+
+    - `-t`: Specifies the type of key to create.
+    - `-C`: Comment used to identify the SSH key.
+    - `-f`: Filename to save the SSH key to.
+
+    Enter a strong passphrase when prompted. The passphrase encrypts the private key on disk, so a copied key file is useless without it. With `ssh-agent` (step 6) you don't have to type it for every Git command.
+
+    Keep the private key in `$HOME\.ssh`. Don't store it in a synced folder such as OneDrive: that puts copies of the key in the cloud and on every device that syncs the folder.
 
 4. Copy the output of:
-   
-	```shell
-    cat "$HOME\OneDrive\Documents\ssh-keys\github.pub"
-	```
 
-	and paste it in the appropriate field when creating a new SSH key in your GitHub account under `Settings`→`SSH and GPG keys`. Instead of `cat`, which is an alias for `Get-Content` in PowerShell, you can use `Get-Content` directly for clarity. When adding the key to GitHub, it's probably best to use a descriptive title like "Windows Dev Machine" to help identify it later. Note that the key fingerprint will probably be displayed as SHA256. To verify that the local key is the same as the one on GitHub do:
-	
-	```shell
-	ssh-keygen -lf '$HOME\OneDrive\Documents\ssh-keys\github.pub'
-	```
+    ```powershell
+    Get-Content "$HOME\.ssh\github.pub"
+    ```
 
-	in which:
-	
-	- `-l`: This stands for "list" and it tells `ssh-keygen` to display the fingerprint of the specified public key file.
-	- `-f`: This stands for "file" and it specifies the filename of the public key to be used.
+    and paste it in the appropriate field when creating a new SSH key in your GitHub account under `Settings`→`SSH and GPG keys`. Use a descriptive title like "Windows Dev Machine" to help identify it later. To verify that the local key is the same as the one on GitHub, compare the SHA256 fingerprint shown there to:
 
-	To specify a different format than the default SHA256, e.g. MD5, use:
-		
-	```shell
-	ssh-keygen -lf $HOME/.ssh/my_ssh_key.pub -E md5
-	```
-	
-	Compare the output to what is displayed on GitHub in your account.
+    ```powershell
+    ssh-keygen -lf "$HOME\.ssh\github.pub"
+    ```
+
+    in which:
+
+    - `-l`: Displays the fingerprint of the specified public key file.
+    - `-f`: Specifies the filename of the public key.
 
 5. Add the following to `"$HOME\.ssh\config"`:
-   
-	```text
-	Host github
-	   HostName github.com
-	   IdentityFile "~/OneDrive/Documents/ssh-keys/github"
-	```
 
-    If your enterprise OneDrive path contains spaces, be sure to enclose the path to the public key with double quotes, like so: "path to key".
+    ```text
+    Host github
+        HostName github.com
+        IdentityFile ~/.ssh/github
+        IdentitiesOnly yes
+    ```
 
-6. Test the SSH connection to GitHub:
+    `IdentitiesOnly yes` makes SSH offer only this key to GitHub, also when the agent holds other keys.
+
+6. Let `ssh-agent` remember the passphrase. The service is disabled by default on Windows, so enable and start it in an elevated PowerShell terminal:
+
+    ```powershell
+    Set-Service ssh-agent -StartupType Automatic
+    Start-Service ssh-agent
+    ```
+
+    Then add the key in a normal (non-elevated) terminal and enter the passphrase once:
+
+    ```powershell
+    ssh-add "$HOME\.ssh\github"
+    ```
+
+    Git for Windows may use its own bundled SSH client, which can't reach the Windows `ssh-agent` service. Point Git to the OpenSSH client that ships with Windows:
+
+    ```powershell
+    git config --global core.sshCommand "C:/Windows/System32/OpenSSH/ssh.exe"
+    ```
+
+7. Test the SSH connection to GitHub:
 
     ```shell
     ssh -T git@github
     ```
 
-7. Normally to clone a repo using SSH we do something like:
+8. Normally to clone a repo using SSH we do something like:
 
     ```powershell
     git clone git@github.com:<username>/repo.git

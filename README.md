@@ -1,4 +1,4 @@
-![Version](https://img.shields.io/badge/version-3.2.0-brightgreen)
+![Version](https://img.shields.io/badge/version-4.0.0-brightgreen)
 ![GitHub last commit](https://img.shields.io/github/last-commit/karelplanken/kde?color=blue)
 ![GitHub repo size](https://img.shields.io/github/repo-size/karelplanken/kde?color=orange)
 ![GitHub issues](https://img.shields.io/github/issues/karelplanken/kde?color=yellow)
@@ -48,7 +48,6 @@ This is the directory structure sorting the files of this repo:
 │   ├── interactive-matplotlib-plots-ubuntu-wsl.md
 │   ├── profile-vs-bashrc-wsl2.md
 │   ├── machine-settings.jsonc
-│   ├── ruff.toml
 │   ├── user-settings.jsonc
 │   ├── wsl-vscode-code-wait.md
 │   └── wsl2-shell-initialization.md
@@ -64,9 +63,11 @@ This is the directory structure sorting the files of this repo:
 │   └── posh-git-install-windows.md
 ├── tools-ubuntu
 │   ├── collection-of-tools.md
-│   └── uv-install-ubuntu.md
+│   ├── uv-install-ubuntu.md
+│   └── winbrowser-ubuntu.md
 ├── tools-windows
 │   ├── docker-desktop-install-windows.md
+│   ├── usbipd-install-windows.md
 │   ├── vs-code-install-windows.md
 │   ├── winget-check-install-windows.md
 │   └── wsl-install-windows.md
@@ -102,14 +103,16 @@ In principle, all files are accessible from the list below and from each file th
 ### Optional on Ubuntu on WSL 2
 
 14. <a href="./tools-ubuntu/collection-of-tools.md">Optional Tools: SQLite3, Cmatrix, Fastfetch, Cowsay, Fortune, etc.</a>
+15. <a href="./tools-ubuntu/winbrowser-ubuntu.md">Open links from WSL in the Windows browser</a>
 
 ### Windows 11:
 
-15. <a href="./tools-windows/docker-desktop-install-windows.md">Install Docker Desktop</a>
-16. <a href="./tools-windows/vs-code-install-windows.md">Install VS Code and extensions</a>
+16. <a href="./tools-windows/docker-desktop-install-windows.md">Install Docker Desktop</a>
+17. <a href="./tools-windows/vs-code-install-windows.md">Install VS Code and extensions</a>
 
 ### Optional on Windows 11
 
+- <a href="./tools-windows/usbipd-install-windows.md">Use USB devices in WSL with usbipd-win</a>
 - [MySQL Workbench](https://www.mysql.com/products/workbench/) (see official website for install instructions)
 - [DB Browser for SQLite](https://sqlitebrowser.org/) (see official website for install instructions)
 
@@ -117,9 +120,13 @@ In principle, all files are accessible from the list below and from each file th
 
 By the end of this guide, you'll have:
 - A fully configured cross-platform dev environment (Windows + WSL 2)
-- Git with SSH authentication across Windows and WSL
+- Git with SSH authentication on Windows and WSL, using a separate passphrase-protected key for each
 - A customized terminal with Oh My Posh and posh-git
 - Docker, VS Code, and a suite of optional tools for productivity and fun
+
+## Related Projects
+
+- [python-project-templates](https://github.com/karelplanken/python-project-templates): Copier templates I use to start new Python projects, with linting, type checking, tests, and Git hooks preconfigured
 
 ## Additional Info
 
