@@ -14,7 +14,6 @@ WSL (Windows Subsystem for Linux) allows you to run a full Linux environment dir
 - Seamless integration: WSL 2 offers deep integration with Windows, allowing you to use Linux tools alongside Windows apps, share files, and even run Docker containers natively.
 - Consistency across environments: Using WSL helps align your local development environment with production servers, which are often Linux-based.
 
-
 ## Install WSL
 
 Before attempting to install WSL, first check if WSL is already installed by running in PowerShell:
@@ -93,11 +92,11 @@ Because I like to know what is happening under the hood and get a better underst
 ### Installing WSL
 
 When installing WSL, the default Linux distribution is Ubuntu. I like Ubuntu so I keep it that way. To install WSL, open an elevated PowerShell prompt (`Run as Administrator`) and execute the following command:
-   
+
 ```powershell
 wsl --install
 ```
-	
+
 Be patient... A reboot may be required during installation if the `Virtual Machine Platform` and `Windows Subsystem for Linux` features were not enabled in advance.
 
 During the install or after the aforementioned reboot, a prompt appears to create a user account and password for the Linux distribution. Note: When entering your password, no characters will appear on screen (this is normal). You'll be prompted to confirm it afterward.
@@ -120,17 +119,17 @@ If you get something like:
 Windows Subsystem for Linux has no installed distributions.
 ```
 
-ypu can install one following the instruction or just simply install the default:
+you can install one by following the instructions, or simply install the default:
 
 ```powershell
 wsl --install -d Ubuntu
 ```
 
 You launch Ubuntu via several ways:
-   - running `wsl` in PowerShell
-   - from the Start menu
-   - directly via Windows Terminal.
 
+- running `wsl` in PowerShell
+- from the Start menu
+- directly via Windows Terminal.
 
 Hint: Frequently do:
 
@@ -161,20 +160,20 @@ This command sets the default WSL version (either 1 or 2) for any new Linux dist
 ### Step-by-Step: Ensure Ubuntu is Running on WSL 2
 
 1. Check WSL version support by opening PowerShell as Administrator and running:
-   
+
    ```powershell
    wsl --list --verbose
    ```
-   
+
    This may show something like:
-   
+
    ```powershell
    NAME      STATE           VERSION
    Ubuntu    Running         1
    ```
 
 2. To set WSL 2 as the default version if Ubuntu is running on WSL 1 (as shown in the output under step 1), we can set WSL 2 as the default for future installs:
-   
+
    ```powershell
    wsl --set-default-version 2
    ```
@@ -192,7 +191,7 @@ This command sets the default WSL version (either 1 or 2) for any new Linux dist
    ```
 
    We should now see:
-   
+
    ```powershell
    NAME      STATE           VERSION
    Ubuntu    Running         2

@@ -6,7 +6,7 @@ These instructions assume you're using PowerShell (version 6 or higher) on Windo
 
 ## Why posh-git?
 
-posh-git is a PowerShell module that integrates Git and PowerShell by providing Git status summary information that can be displayed in the PowerShell prompt. I find it invaluable when working with Git to immediately see the status of the branch I'm working on. posh-git also provides tab completion support for common git commands, branch names, paths and more. 
+posh-git is a PowerShell module that integrates Git and PowerShell by providing Git status summary information that can be displayed in the PowerShell prompt. I find it invaluable when working with Git to immediately see the status of the branch I'm working on. posh-git also provides tab completion support for common git commands, branch names, paths and more.
 
 ## Installing posh-git via PowerShellGet
 

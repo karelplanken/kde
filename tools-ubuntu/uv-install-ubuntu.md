@@ -34,7 +34,6 @@ to also add `~/.local/bin` and create a duplicate entry. Follow [Recipe 1: Inser
 export UV_NO_MODIFY_PATH=1
 ```
 
-
 ## Enable Shell Autocompletion
 
 1. To enable shell autocompletion for uv commands, run the following:

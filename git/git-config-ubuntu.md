@@ -21,15 +21,15 @@ Ubuntu on WSL 2 comes with Git pre-installed, but the version is often outdated.
 To ensure Git can be updated with the latest releases, we need to add the Git PPA (Personal Package Archive) to our system.
 
 1. Add the PPA. Add the Git PPA to your system with the following command:
-    
+
     ```bash
     sudo add-apt-repository ppa:git-core/ppa
     ```
 
     This adds the PPA to your `/etc/apt/sources.list.d/` directory, creating a file like `git-core-ubuntu-ppa-noble.list`. Note: The filename includes the codename of your current Ubuntu release (e.g., noble for Ubuntu 24.04). This is automatically determined by add-apt-repository, so you don't need to worry about specifying it manually. If you upgrade your Ubuntu version in the future (i.e. replace it in WSL do not upgrade it inside WSL!), re-adding the PPA will generate a new file with the updated codename.
-    
+
 2. Update the package list. Update your package list to include the new repository:
-    
+
     ```bash
     sudo apt update
     ```
@@ -43,7 +43,7 @@ To ensure Git can be updated with the latest releases, we need to add the Git PP
     If it is installed proceed to step 5.
 
 4. Install Git if it isn't already installed:
-    
+
     ```bash
     sudo apt install git
     ```
@@ -51,10 +51,10 @@ To ensure Git can be updated with the latest releases, we need to add the Git PP
     After installing, proceed to the next section on configuring Git.
 
 5. After adding the PPA (step 1) and running `sudo apt update`, Git should now be upgradable. Run `apt list --upgradable` to see if a new version is available. If so, then upgrade Git to the latest version:
-	
-	```bash
-	sudo apt upgrade git
-	```
+
+    ```bash
+    sudo apt upgrade git
+    ```
 
 To manage or remove this PPA in the future, use:
 
@@ -73,7 +73,7 @@ git config --global user.name "Your Name"
 ```
 
 and your email:
-   
+
 ```bash
 git config --global user.email "youremail@domain.com"
 ```

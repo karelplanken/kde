@@ -24,6 +24,6 @@ If you get output listing a Windows Terminal version then you're all set and you
 winget install -e --id Microsoft.WindowsTerminal
 ```
 
-Verify the installation by running Windows Terminal. 
+Verify the installation by running Windows Terminal.
 
 <a href="../README.md">Back to README</a>

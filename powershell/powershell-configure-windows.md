@@ -1,7 +1,7 @@
 <a href="../README.md">Back to README</a>
 
 # Configure PowerShell and Windows PowerShell
- 
+
 After having installed Oh My Posh and posh-git, PowerShell can be configured to use these programs to customize the prompt for increased productivity and, perhaps more importantly, to make it more readable. Since Windows still comes with Windows PowerShell I tend to configure them both because sometimes I find myself using Windows PowerShell.
 
 The commands in the instructions below can be used in both PowerShell and Windows PowerShell.
@@ -19,7 +19,7 @@ Both PowerShell and Windows PowerShell have a profile script file named `Microso
         Write-Host "$(Split-Path $PROFILE -Leaf) already exists!"
     }
     ```
-    
+
 2. To see what the condition does, you can run it separately:
 
     ```powershell
@@ -112,7 +112,7 @@ notepad $PROFILE
 ```
 
 and add this to the profile script file:
-	
+
 ```powershell
 # Enable Git status information and tab completion
 Import-Module posh-git
@@ -134,14 +134,14 @@ Note that since the posh-git module is installed locally for the current user, i
 
 To use the PowerShell posh-git module in Windows PowerShell, we can create a symbolic link (symlink) in the Windows PowerShell directory. Because the posh-git module was installed for the current user, it lives in `"$HOME\Documents"`, or in case of a OneDrive setup in the `Documents` directory to which the redirect points. The first steps here are storing the appropriate paths in variables so that the final command is simplified and readable. Open an elevated PowerShell terminal and proceed to the first step.
 
-1.  Get the actual Documents path and store in `$docs`:
+1. Get the actual Documents path and store in `$docs`:
 
     ```powershell
     $docs = [Environment]::GetFolderPath('MyDocuments')
     ```
-	
+
 2. Get the path where posh-git is installed to and store in `$source`:
-	
+
     ```powershell
     $source = Split-Path -Parent (Split-Path -Parent (Get-Module -ListAvailable -Name posh-git).Path)
     ```
@@ -201,6 +201,7 @@ Of course you can also consider to set the starting directory in Windows Termina
 ## Final Check
 
 Make sure everything is working as expected:
+
 - Open PowerShell and confirm the prompt is themed.
 - Run `git status` in a repo to see posh-git in action.
 - Open Windows PowerShell and confirm the same behavior.

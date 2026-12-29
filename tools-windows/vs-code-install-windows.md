@@ -7,6 +7,7 @@
 This setup is a key part of my development environment. I currently work on Windows 11 in my development environment. If you've followed the installation instructions for this environment you'll have PowerShell, Windows Terminal, WSL 2 with Ubuntu, Oh My Posh, posh-git, and Docker Desktop installed by now. The instructions below finalize the setup of my development environment by adding [VS Code](https://code.visualstudio.com/) that serves as the primary editor, bridging both Windows and WSL environments.
 
 The goal is to have a seamless workflow where I can:
+
 - Develop locally or inside WSL 2 with minimal friction.
 - Use consistent tooling across environments.
 - Leverage modern Python tools like uv and Ruff for performance and simplicity.
@@ -64,7 +65,7 @@ Before installing VS Code extensions, it's important to understand the distincti
 
 VS Code uses a client-server architecture for remote development, which creates two distinct contexts where extensions can run:
 
-1. Local/UI Extensions (Windows side in your WSL setup):    
+1. Local/UI Extensions (Windows side in your WSL setup):
     These run in the VS Code client and handle user interface, themes, and local functionality. Examples include:
 
     - Themes and color schemes
@@ -113,8 +114,11 @@ To enhance productivity and streamline development across both Windows and WSL e
   
         Enabling any of the extensions included in the Remote Development extension pack will activate the Remote Explorer panel in VS Code.
 
-    - Docker    
-    Provides integration with Docker Desktop for managing containers and images directly from VS Code.
+    - Container Tools  
+    Manages containers and images from Docker Desktop directly in VS Code. Replaces the former Docker extension.
+
+    - Material Icon Theme and Rewrap Revived  
+    File icons, and wrapping of comments and text at a fixed column. Both are used in the settings files below.
 
     - C/C++ Extension Pack
         Includes:
@@ -122,10 +126,10 @@ To enhance productivity and streamline development across both Windows and WSL e
         - C/C++ Themes
         - CMake Tools
 
-    - Doxygen   
+    - Doxygen
     Documentation generation.
 
-    - PlatformIO    
+    - PlatformIO
     Useful for embedded development and working with microcontrollers.
 
 2. WSL:Ubuntu (Remote)  
@@ -142,6 +146,9 @@ To enhance productivity and streamline development across both Windows and WSL e
 
     - autoDocstring  
     Automatically generates Python docstrings based on function signatures.
+
+    - just and Even Better TOML  
+    Syntax support for the `justfile` and `pyproject.toml` files in my Python projects.
 
 ## Current (Python) Configuration
 
@@ -175,6 +182,7 @@ Note: Behavior in VS Code's integrated terminal (prompt rendering, clear-screen 
 With VS Code installed and configured, you now have a powerful and flexible development environment that integrates seamlessly with both Windows and WSL 2. By leveraging modern tools like Ruff, uv, and the Remote Development extension pack, you can maintain a clean, efficient workflow across local and remote contexts.
 
 This setup supports:
+
 - Fast and reliable Python development
 - Integrated Docker and Git workflows
 - Remote editing and debugging in WSL 2

@@ -8,7 +8,7 @@ To enhance the terminal experience and improve readability, I customize the Bash
 
 This short guide is part of my dev setup for Windows with WSL 2 and assumes you have already installed PowerShell, Windows Terminal, and WSL 2 with Ubuntu. On my system, Ubuntu is accessed through either the Windows Terminal or the integrated terminal in VS Code. Therefore the installation of Oh My Posh in WSL Ubuntu doesn't require a specific Nerd font to be available within Ubuntu.
 
-For details on shell initialization and details on `.profile` and `.bashrc` in WSL 2, see <a href="../additional-info/wsl2-shell-initialization.md">WSL 2 Ubuntu Shell Initialization</a>.
+For details on shell initialization and details on `.profile` and `.bashrc` in WSL 2, see <a href="../additional-info/profile-vs-bashrc-wsl2.md">.profile vs .bashrc on WSL2</a>.
 
 ## Verify/Install Unzip
 
@@ -33,7 +33,7 @@ Note: Except for AArch64/ARM64, Oh My Posh can be installed using Homebrew. Howe
     ```bash
     curl -s https://ohmyposh.dev/install.sh | bash -s
     ```
-    
+
 2. I assume here that `oh-my-posh` ended up in `~/.local/bin`. You can check this by running:
 
     ```bash
@@ -51,16 +51,16 @@ Note: Except for AArch64/ARM64, Oh My Posh can be installed using Homebrew. Howe
     If the two `PATH` blocks already appear *before* `# if running bash`, skip to step 4. Otherwise, follow [Recipe 2: Reordering existing blocks](../additional-info/profile-vs-bashrc-wsl2.md#recipe-2-reordering-existing-blocks) in the `.profile` vs `.bashrc` guide to move them above it (or add the `$HOME/.local/bin` block if it's missing entirely).
 
 4. Initialize Oh My Posh with a theme. To use Oh My Posh with a theme of your choice (e.g., `atomic`), add the following idempotent initialization command to your `.bashrc` file:
-    
+
     ```bash
     if ! grep -q 'oh-my-posh init bash --config ~/.cache/oh-my-posh/themes/atomic.omp.json' ~/.bashrc; then
         echo -e "\n# Use Oh My Posh with atomic theme" >> ~/.bashrc
         echo 'eval "$(oh-my-posh init bash --config ~/.cache/oh-my-posh/themes/atomic.omp.json)"' >> ~/.bashrc
     fi
     ```
-    
+
 5. Reload the shell for the changes to take effect:
-    
+
     ```bash
     source ~/.bashrc
     ```
@@ -102,7 +102,7 @@ If running a Linux distro as the principal OS, so outside WSL and not using Wind
 ```bash
 oh-my-posh font install
 ```
-    
+
 This command will open an interactive menu. Scroll to select your preferred font and confirm. Personally, I recommend the `Hack Nerd Font`.
 
 <a href="../README.md">Back to README</a>

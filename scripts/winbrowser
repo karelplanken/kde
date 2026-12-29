@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Open URLs and local files with the default Windows browser/app from WSL.
+set -euo pipefail
+shopt -s extglob
+
+open_on_windows() {
+    # url.dll hands the target to Windows' default handler without cmd.exe
+    # parsing, so URLs with & ? % survive intact (explorer.exe mangles them).
+    rundll32.exe url.dll,FileProtocolHandler "$1"
+}
+
+for arg in "$@"; do
+    case "$arg" in
+        file:*)
+            path="${arg#file:}"
+            path="/${path##+(/)}"
+            path="$(printf '%b' "${path//%/\\x}")"   # URL-decode, e.g. %20 -> space
+            open_on_windows "$(wslpath -w "$path")"
+            ;;
+        *://*)
+            open_on_windows "$arg"
+            ;;
+        *)
+            if [[ -e "$arg" ]]; then
+                open_on_windows "$(wslpath -w "$arg")"
+            else
+                open_on_windows "http://$arg"   # e.g. localhost:8888/lab
+            fi
+            ;;
+    esac
+done

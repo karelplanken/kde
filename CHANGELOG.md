@@ -1,5 +1,27 @@
 # Changelog
 
+## [4.1.0] - 2026-12-29
+
+### Added
+
+- Added a script that automates the Ubuntu setup steps and can safely be run more than once:
+
+    - scripts/setup-ubuntu.sh
+
+- Added a CI workflow that lints the Markdown, checks links, and tests the setup script on a clean Ubuntu machine.
+- Added Container Tools (replaces Docker), Material Icon Theme, Rewrap Revived, just, and Even Better TOML to the VS Code extension list.
+
+### Changed
+
+- Moved the `winbrowser` script from tools-ubuntu/winbrowser-ubuntu.md to scripts/winbrowser.
+- Rewrote the README acknowledgements.
+- Fixed typos, whitespace, and list formatting in all Markdown files.
+- Bumped project version from 4.0.0 to 4.1.0 in README and changelog.
+
+### Removed
+
+- Removed additional-info/wsl2-shell-initialization.md, which contradicted additional-info/profile-vs-bashrc-wsl2.md.
+
 ## [4.0.0] - 2026-12-29
 
 ### Added
