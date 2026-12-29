@@ -1,0 +1,5 @@
+* text=auto
+
+# Bash scripts must keep LF line endings, also when cloned on Windows
+*.sh text eol=lf
+scripts/winbrowser text eol=lf

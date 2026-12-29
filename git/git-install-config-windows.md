@@ -55,7 +55,7 @@ git config --global user.name "Your Name"
 ```
 
 and your email:
-   
+
 ```shell
 git config --global user.email "youremail@domain.com"
 ```
@@ -75,18 +75,18 @@ git config --global init.defaultBranch main
 ```
 
 Verify it with the command given above.
-   
+
 ### Setting up SSH Key Authentication for Git Repos
 
 1. Make sure OpenSSH is installed by inspecting the list in `Settings`→`System`→`Optional features` or:
-	
-	```shell
-	Get-CimInstance win32_service |
-	    Where-Object { $_.Name -like 'ssh-agent' } |
-	    Select-Object PathName
-	```
 
-    If OpenSSH Client is not installed, then install it by adding OpenSSH Client via `System`→`Optional features`→`Add a feature`. 
+    ```shell
+    Get-CimInstance win32_service |
+        Where-Object { $_.Name -like 'ssh-agent' } |
+        Select-Object PathName
+    ```
+
+    If OpenSSH Client is not installed, then install it by adding OpenSSH Client via `System`→`Optional features`→`Add a feature`.
 
 2. Check that the [SSH configuration file](
     https://superuser.com/questions/1537763/location-of-openssh-configuration-file-on-windows
@@ -97,7 +97,7 @@ Verify it with the command given above.
     ```
 
     If the above command returns `False`, then create the configuration file:
-    
+
     ```powershell
     New-Item -Path $HOME\.ssh\config -ItemType File -Force
     ```
@@ -178,6 +178,7 @@ Verify it with the command given above.
     ```
 
     Since `"$HOME\.ssh\config"` contains an alias for the host name with the location of the identity file to associate it with the host, we can substitute @github.com: with @github:
+
     ```powershell
     git clone git@github:<username>/repo.git
     ```

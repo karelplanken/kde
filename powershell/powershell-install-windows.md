@@ -8,7 +8,7 @@
 
 ## Installing PowerShell
 
-Since Windows comes with Windows PowerShell, you can install [PowerShell](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows) using WinGet. 
+Since Windows comes with Windows PowerShell, you can install [PowerShell](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows) using WinGet.
 
 1. From within a Windows PowerShell or a Command Prompt (cmd) terminal:
 
@@ -41,13 +41,13 @@ For other programs like Oh My Posh and posh-git to work, the [execution policy](
 ```powershell
 Get-ExecutionPolicy -List
 ```
-	
+
 To set it:
-	
+
 ```powershell
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
-	
+
 Do the above for both PowerShell and Windows PowerShell because Windows PowerShell is still the default shell in some contexts.
 
 Note: The RemoteSigned execution policy allows locally created scripts to run freely, while requiring scripts downloaded from the internet to be signed by a trusted publisher. This strikes a balance between security and convenience, making it ideal for development environments like this one.
@@ -56,6 +56,5 @@ Setting the execution policy for the current user aligns with the Principle of L
 
 - You don't affect other users or system-wide settings.
 - You maintain a secure and personalized configuration.
-
 
 <a href="../README.md">Back to README</a>

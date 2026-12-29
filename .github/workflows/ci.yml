@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  markdown:
+    name: Lint Markdown
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: DavidAnson/markdownlint-cli2-action@v25
+
+  links:
+    name: Check links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          # 403 and 429: sites that block or rate-limit automated requests
+          args: --no-progress --include-fragments --accept '200..=299,403,429' './**/*.md'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  setup-script:
+    name: Test Ubuntu setup script
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Lint scripts
+        run: shellcheck scripts/setup-ubuntu.sh scripts/winbrowser
+      - name: Run on a clean machine
+        run: ./scripts/setup-ubuntu.sh
+      - name: Verify the tools are installed
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          oh-my-posh --version
+          uv --version
+          copier --version
+          just --version
+          keychain --version
+          test -x "$HOME/.local/bin/winbrowser"
+      - name: Verify a second run changes nothing
+        run: |
+          cp ~/.bashrc /tmp/bashrc-before
+          ./scripts/setup-ubuntu.sh
+          diff /tmp/bashrc-before ~/.bashrc

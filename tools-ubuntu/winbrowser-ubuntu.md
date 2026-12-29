@@ -6,51 +6,15 @@
 
 Tools such as marimo, JupyterLab, and Python's `webbrowser` module try to open a page in your default browser. WSL 2 Ubuntu has no desktop session, so the usual Linux launchers (`xdg-open`, `gio`) often fail or can't find a browser.
 
-Many command-line tools check the `BROWSER` environment variable first. The script below, `winbrowser`, hands URLs and local files to the default Windows application, and `BROWSER` points to it.
+Many command-line tools check the `BROWSER` environment variable first. The `winbrowser` script hands URLs and local files to the default Windows application, and `BROWSER` points to it.
 
 ## Install the Script
 
-1. Create the script in `~/.local/bin`, which is already on your `PATH` in this setup:
+1. Download <a href="../scripts/winbrowser">winbrowser</a> to `~/.local/bin`, which is already on your `PATH` in this setup:
 
     ```bash
     mkdir -p ~/.local/bin
-    nano ~/.local/bin/winbrowser
-    ```
-
-    Paste the following and save:
-
-    ```bash
-    #!/usr/bin/env bash
-    # Open URLs and local files with the default Windows browser/app from WSL.
-    set -euo pipefail
-    shopt -s extglob
-
-    open_on_windows() {
-        # url.dll hands the target to Windows' default handler without cmd.exe
-        # parsing, so URLs with & ? % survive intact (explorer.exe mangles them).
-        rundll32.exe url.dll,FileProtocolHandler "$1"
-    }
-
-    for arg in "$@"; do
-        case "$arg" in
-            file:*)
-                path="${arg#file:}"
-                path="/${path##+(/)}"
-                path="$(printf '%b' "${path//%/\\x}")"   # URL-decode, e.g. %20 -> space
-                open_on_windows "$(wslpath -w "$path")"
-                ;;
-            *://*)
-                open_on_windows "$arg"
-                ;;
-            *)
-                if [[ -e "$arg" ]]; then
-                    open_on_windows "$(wslpath -w "$arg")"
-                else
-                    open_on_windows "http://$arg"   # e.g. localhost:8888/lab
-                fi
-                ;;
-        esac
-    done
+    curl -fsSL https://raw.githubusercontent.com/karelplanken/kde/main/scripts/winbrowser -o ~/.local/bin/winbrowser
     ```
 
 2. Make it executable:

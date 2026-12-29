@@ -1,0 +1,13 @@
+{
+    "config": {
+        "MD007": { "indent": 4 },
+        "MD010": { "spaces_per_tab": 4 },
+        "MD013": false, // long lines: paragraphs are not hard-wrapped
+        "MD024": { "siblings_only": true }, // changelog repeats Added/Changed
+        "MD029": false, // README numbering continues across sections
+        "MD033": false, // <a> and <kbd> are used on purpose
+        "MD041": false // files start with a link back to the README
+    },
+    "globs": ["**/*.md"],
+    "ignores": [".local-notes/**"]
+}

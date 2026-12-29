@@ -2,7 +2,7 @@
 
 # Collection of Tools for Ubuntu
 
-In these install instruction you will find a how to install a couple of tool I use in my development setup. The tools listed here did not fit anywhere else and in this way it is just a list of, what I consider optional tools, except for the SQLite interface.
+This guide covers a couple of tools that don't fit anywhere else in my development setup. I consider them all optional, except for the SQLite interface.
 
 ## SQLite
 
@@ -54,7 +54,7 @@ To work with SQLite databases directly, we need to install an SQLite interface o
     sudo apt install sqlite3
     ```
 
-4. Verify the installation by checking the version of SQLite3: 
+4. Verify the installation by checking the version of SQLite3:
 
     ```bash
     sqlite3 --version
@@ -67,6 +67,7 @@ To work with SQLite databases directly, we need to install an SQLite interface o
 [Fastfetch](https://github.com/fastfetch-cli/fastfetch) is a fast and highly customizable system information tool, similar to its predecessor Neofetch, but written primarily in C for better performance. It fetches and displays system details—like OS, kernel, uptime, CPU, GPU, memory, and more—in a visually appealing format, often alongside your system logo in ASCII or image form.
 
 Fastfetch is designed to be:
+
 - Lightweight: Minimal dependencies and fast execution.
 - Modular: Output can be customized extensively via command-line options or configuration files.
 - Scriptable: Ideal for use in shell scripts, status bars, or terminal dashboards.
@@ -143,7 +144,7 @@ fortune
 
 [Cowsay](https://web.archive.org/web/20120319053732/http://linuxgazette.net/issue67/orr.html) is a program that generates ASCII art of a cow (or other characters) saying something. It’s quirky, fun, and perfect for injecting a little humor into your terminal. I sometimes use it just to trigger a smile.
 
-## Install Cowsay
+### Install Cowsay
 
 Install Cowsay:
 
@@ -151,7 +152,7 @@ Install Cowsay:
 sudo apt install cowsay
 ```
 
-Run Fortune:
+Run it with:
 
 ```bash
 cowsay "hello, world"

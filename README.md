@@ -1,4 +1,5 @@
-![Version](https://img.shields.io/badge/version-4.0.0-brightgreen)
+![Version](https://img.shields.io/badge/version-4.1.0-brightgreen)
+![CI](https://github.com/karelplanken/kde/actions/workflows/ci.yml/badge.svg)
 ![GitHub last commit](https://img.shields.io/github/last-commit/karelplanken/kde?color=blue)
 ![GitHub repo size](https://img.shields.io/github/repo-size/karelplanken/kde?color=orange)
 ![GitHub issues](https://img.shields.io/github/issues/karelplanken/kde?color=yellow)
@@ -18,9 +19,11 @@ The system runs Windows 11 with Windows Subsystem for Linux 2 (WSL 2), using the
 
 ## Disclaimer
 
-Note that I use Windows 11 and various software (among others FOSS), and that I use OneDrive (enterprise) to which I have redirected my Documents folder. Microsoft advises against this but as far as I know and have experienced I see no harm in doing so. All installations and software reported here are at your own risk. I do hope, however, that this repo contributes to your understanding, workflow, productivity, and above all to you having fun working with your system.
+Note that I use Windows 11 and various software (among others FOSS), and that I use OneDrive (enterprise) to which I have redirected my Documents folder. Microsoft advises against this but as far as I know and have experienced I see no harm in doing so. All installations and software reported here are at your own risk. I hope this repo helps you understand your system, work more productively, and above all have fun with it.
 
-What I report here and what I've learned so far is not by any means work of my own. Instead, I learn from other bright people. Concerning this project, here's a not-so-extensive and probably very incomplete list of people that inspired me with whom I could not have achieved the setup for my development environment I have as it is today is:
+## Acknowledgements
+
+This setup is the result of choosing, combining, and testing tools until they worked well together. I learned a lot along the way from people who share their knowledge, among them:
 
 - Scott Hanselman
 - Corey M Schafer
@@ -49,8 +52,7 @@ This is the directory structure sorting the files of this repo:
 │   ├── profile-vs-bashrc-wsl2.md
 │   ├── machine-settings.jsonc
 │   ├── user-settings.jsonc
-│   ├── wsl-vscode-code-wait.md
-│   └── wsl2-shell-initialization.md
+│   └── wsl-vscode-code-wait.md
 ├── git
 │   ├── git-config-ubuntu.md
 │   └── git-install-config-windows.md
@@ -61,6 +63,9 @@ This is the directory structure sorting the files of this repo:
 │   ├── oh-my-posh-install-ubuntu.md
 │   ├── oh-my-posh-install-windows.md
 │   └── posh-git-install-windows.md
+├── scripts
+│   ├── setup-ubuntu.sh
+│   └── winbrowser
 ├── tools-ubuntu
 │   ├── collection-of-tools.md
 │   ├── uv-install-ubuntu.md
@@ -82,7 +87,7 @@ In principle, all files are accessible from the list below and from each file th
 
 ## Installing the Software
 
-### Windows 11:
+### Windows 11
 
 1. <a href="./tools-windows/winget-check-install-windows.md">Check/Install WinGet</a>
 2. <a href="./windows-terminal/windows-terminal-check-install.md">Check Windows Terminal install</a>
@@ -94,7 +99,15 @@ In principle, all files are accessible from the list below and from each file th
 8. <a href="./windows-terminal/windows-terminal-config.md">Configure Windows Terminal</a>
 9. <a href="./tools-windows/wsl-install-windows.md">Install WSL Ubuntu</a>
 
-### Ubuntu on WSL 2:
+### Ubuntu on WSL 2
+
+Steps 11, 13, and 15 can be automated with <a href="./scripts/setup-ubuntu.sh">setup-ubuntu.sh</a>. It also installs `keychain`, Copier, and `just`, and checks your `.profile` without changing it. Run it in Ubuntu:
+
+```bash
+git clone https://github.com/karelplanken/kde.git
+./kde/scripts/setup-ubuntu.sh
+```
+
 10. <a href="./additional-info/profile-vs-bashrc-wsl2.md">.profile vs .bashrc on WSL2</a>
 11. <a href="./prompt-customization/oh-my-posh-install-ubuntu.md">Install Oh My Posh</a>
 12. <a href="./git/git-config-ubuntu.md">Configure Git</a>
@@ -105,7 +118,7 @@ In principle, all files are accessible from the list below and from each file th
 14. <a href="./tools-ubuntu/collection-of-tools.md">Optional Tools: SQLite3, Cmatrix, Fastfetch, Cowsay, Fortune, etc.</a>
 15. <a href="./tools-ubuntu/winbrowser-ubuntu.md">Open links from WSL in the Windows browser</a>
 
-### Windows 11:
+### Windows 11: Docker and VS Code
 
 16. <a href="./tools-windows/docker-desktop-install-windows.md">Install Docker Desktop</a>
 17. <a href="./tools-windows/vs-code-install-windows.md">Install VS Code and extensions</a>
@@ -119,6 +132,7 @@ In principle, all files are accessible from the list below and from each file th
 ## What You'll Have After Setup
 
 By the end of this guide, you'll have:
+
 - A fully configured cross-platform dev environment (Windows + WSL 2)
 - Git with SSH authentication on Windows and WSL, using a separate passphrase-protected key for each
 - A customized terminal with Oh My Posh and posh-git
@@ -133,7 +147,6 @@ By the end of this guide, you'll have:
 In the files below you'll find some additional info on certain topics and potential issues with components in this setup that I removed from the instructions to keep the focus on installation and configuration.
 
 - <a href="./additional-info/interactive-matplotlib-plots-ubuntu-wsl.md">Viewing Matplotlib Plots Interactively WSL 2 Ubuntu</a>
-- <a href="./additional-info/wsl2-shell-initialization.md">WSL 2 Ubuntu Shell Initialization</a>
 - <a href="./additional-info/profile-vs-bashrc-wsl2.md">.profile vs .bashrc on WSL2</a>
 - <a href="./additional-info/wsl-vscode-code-wait.md">code --wait on WSL and nano in the VS Code Terminal</a>
 - <a href="./windows-terminal/windows-terminal-tab-title-and-font.md">Windows Terminal: Tab Title and Font for Oh My Posh</a>
